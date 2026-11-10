@@ -8,6 +8,8 @@
 # Phase 3d reports and results/r3_prob_change.csv are checked too; otherwise they are skipped.
 set -u
 PY=${1:-python}
+# The checks run from a temporary directory, so make a relative interpreter path (e.g. .venv/bin/python) absolute.
+case "$PY" in /*) ;; */*) PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" ;; esac
 HERE=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

@@ -72,7 +72,9 @@ lake build
   `axiom` declarations;
 - Theorem 4.9 takes invariance of domain and the arc theorem as explicit hypotheses of type `Prop`.
 
-With Mathlib already downloaded, the build took about 3 minutes on a 4-core laptop with 5 GB of RAM.
+In a fresh clone, `lake exe cache get` first clones Mathlib and its dependencies from GitHub and builds the cache
+tool, then downloads and unpacks 8,908 prebuilt files (about 450 MB); this took about 7 minutes in total. `lake build`
+then took under 3 minutes on a 4-core laptop with 5 GB of RAM. `.lake/` needs about 8 GB of disk space.
 
 `docs/LEAN_MAP.md` lists what is formalised and how each Lean statement relates to the paper's. Appendix B
 (verification table) of `paper/paper.tex` predates the later formalisation; `docs/LEAN_MAP.md` is current.
@@ -97,6 +99,10 @@ python3.11 -m venv .venv && . .venv/bin/activate
 pip install -r experiments/requirements.txt
 ```
 
+Any Python 3.11 interpreter works for creating the venv. The pins were tested by a from-scratch install into an empty
+venv on Linux x86-64 (about 1.5 minutes, roughly 1 GB downloaded). On other platforms the `torch==2.14.1+cpu` pin may
+have no wheel; install `torch==2.14.1` for that platform instead.
+
 The original environment was a conda-forge environment with these packages installed by pip (`experiments/ENV.md`).
 
 **Data.** Fetched at first use into `experiments/data_cache/`.
@@ -116,6 +122,10 @@ under this setting: Phase 3d re-ran 300 stored result rows with max |Δ| = 0.
 ```
 bash experiments/check_reproduction.sh [python]
 ```
+
+`[python]` defaults to the `python` on `PATH`, so run it with the venv above activated, or pass the interpreter, e.g.
+`bash experiments/check_reproduction.sh .venv/bin/python`. It prints one `OK`/`FAIL`/`SKIP` line per check and
+ends with `PASS` (exit code 0) or `FAILED` (exit code 1).
 
 The script re-runs the evaluation scripts on the stored results in a temporary copy, then compares their outputs
 with the stored files:
