@@ -1,0 +1,9 @@
+{
+ "leaves": 477557,
+ "ties": 11795,
+ "hard_vote_changes": {
+  "E1_treelite": 0,
+  "E2_onnx": 11384,
+  "E3_xgboost": 11384
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "D2_syn_gmm5": {
+  "meta_exact_sd": 0.06719418223516684,
+  "r2_prob_leafmap_true_measures": -0.18004142951976232,
+  "r2_best_linear_readout_true_measures": 0.5555443872193844,
+  "mean_frac_impure_leaves": 0.7207985602261391
+ },
+ "D2_syn_checker2": {
+  "meta_exact_sd": 0.052812835058797726,
+  "r2_prob_leafmap_true_measures": 0.9106848308053461,
+  "r2_best_linear_readout_true_measures": 0.9427127909649955,
+  "mean_frac_impure_leaves": 0.7628233510473368
+ },
+ "D1": {
+  "run": {
+   "dataset": "heart_statlog",
+   "fold": 0,
+   "seed": 2,
+   "logged_inv": 0.0,
+   "logged_invT": 0.010948568297602266
+  },
+  "float32": {
+   "inv_err_rel_max": 0.010948568297602266,
+   "inv_transfer_rel_max": 0.0,
+   "max_abs_dz": 7.748603820800781e-07,
+   "n_changed_preds": 1
+  },
+  "float64": {
+   "inv_err_rel_max": 0.0,
+   "inv_transfer_rel_max": 0.0,
+   "max_abs_dz": 9.992007221626409e-16,
+   "n_changed_preds": 0
+  }
+ }
+}

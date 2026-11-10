@@ -1,0 +1,18 @@
+{
+ "s_rel": 0.1,
+ "passed": true,
+ "details": {
+  "diabetes@0.1": {
+   "val_mae": 0.029354286836902405,
+   "val_mae_const": 0.044436069310217964,
+   "probe_move": 8.77358627319336,
+   "passed": true
+  },
+  "spambase@0.1": {
+   "val_mae": 0.031289250946484694,
+   "val_mae_const": 0.07119149332588066,
+   "probe_move": 3.969672679901123,
+   "passed": true
+  }
+ }
+}

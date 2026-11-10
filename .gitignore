@@ -1,0 +1,12 @@
+/.lake
+experiments/data_cache/
+experiments/zoo/
+__pycache__/
+experiments/zoo_scaled/*/*.npz
+experiments/logs/
+experiments/env_create.log
+logs/
+experiments/exports/
+experiments/lc_pool/
+experiments/restructure/
+.venv/
